@@ -142,10 +142,14 @@ async function summarizeWithOpenAI(apiKey: string, model: string, transcript: st
 
 async function summarizeWithGemini(apiKey: string, model: string, transcript: string, style: string, length: string, notes: string) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const prompt = `당신은 실무 회의록 편집자입니다. 전사문에 없는 담당자, 기한, 결정은 추정하지 말고 비워 두세요. 한국어 Markdown으로 작성하세요. 요약 스타일은 ${style}, 분량은 ${length}입니다. ${notes ? `추가 지침: ${notes}` : ""}\n\n회의 개요, 안건, 핵심 논의, 결정사항, 액션아이템, 미결사항, 리스크를 포함해 다음 전사문을 회의록으로 변환하세요.\n\n${transcript}`;
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents: [{ parts: [{ text: `당신은 실무 회의록 편집자입니다. 전사문에 없는 담당자, 기한, 결정은 추정하지 말고 비워 두세요. 한국어 Markdown으로 작성하세요. 요약 스타일은 ${style}, 분량은 ${length}입니다. ${notes ? `추가 지침: ${notes}` : ""}\n\n회의 개요, 안건, 핵심 논의, 결정사항, 액션아이템, 미결사항, 리스크를 포함해 다음 전사문을 회의록으로 변환하세요.\n\n${transcript}` }] }] }], generationConfig: { temperature: 0.2 } }),
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { temperature: 0.2 },
+    }),
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data?.error?.message ?? "Gemini 요청에 실패했습니다.");
