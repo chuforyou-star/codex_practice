@@ -1,7 +1,7 @@
-onlyBuiltDependencies:
-  - '@cloudflare/workerd'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - lightningcss
-  - sharp
-  - workerd
+allowBuilds:
+  '@cloudflare/workerd': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  lightningcss: true
+  sharp: true
+  workerd: true
