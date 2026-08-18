@@ -1,0 +1,7 @@
+onlyBuiltDependencies:
+  - '@cloudflare/workerd'
+  - '@tailwindcss/oxide'
+  - esbuild
+  - lightningcss
+  - sharp
+  - workerd
