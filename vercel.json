@@ -1,0 +1,6 @@
+{
+  "buildCommand": "pnpm exec vinext build",
+  "devCommand": "pnpm exec vinext dev",
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "framework": null
+}
